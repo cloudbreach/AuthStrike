@@ -1763,7 +1763,7 @@ def get_azure_cli_command_tokens():
             ps_users = "Invoke-RestMethod -Method GET -Uri 'https://graph.microsoft.com/v1.0/users?$select=id,displayName,userPrincipalName&$top=50' -Headers $Headers"
             ps_groups = "Invoke-RestMethod -Method GET -Uri 'https://graph.microsoft.com/v1.0/groups?$select=id,displayName,mail&$top=50' -Headers $Headers"
             record_out["powershell_token"] = ps_var
-            record_out["powershell_headers"] = '$Headers = @{ Authorization = "Bearer $AuthStrikeToken" }'
+            record_out["powershell_headers"] = '$Headers = @{ Authorization = "Bearer $AUTHSTRIKE_TOKEN" }'
             record_out["powershell_users_command"] = ps_users
             record_out["powershell_groups_command"] = ps_groups
             record_out["bash_users_command"] = az_users
